@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, Github, MoreVertical, Pencil, Copy } from 'lucide-react'
 import { useProjects } from '../hooks/useProjects'
@@ -81,31 +82,81 @@ export default function ProjectCard({
   const { updateProject, showToast } = useProjects()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
-  const menuRef = useRef(null)
+  const [menuPosition, setMenuPosition] = useState({ top: 0, right: 16, openUpward: false })
+  const buttonRef = useRef(null)
+  const dropdownRef = useRef(null)
 
-  // Close menu on click outside or escape key
+  const updateMenuPosition = useCallback(() => {
+    if (!buttonRef.current) return
+    const rect = buttonRef.current.getBoundingClientRect()
+    const menuWidth = 240 // w-60
+    const estimatedHeight = 104
+    const spaceBelow = window.innerHeight - rect.bottom
+    const openUpward = spaceBelow < estimatedHeight + 16 && rect.top > estimatedHeight + 16
+
+    const rightOffset = Math.max(
+      12,
+      Math.min(window.innerWidth - menuWidth - 12, window.innerWidth - rect.right)
+    )
+    const topPos = openUpward ? Math.max(12, rect.top - estimatedHeight - 6) : rect.bottom + 6
+
+    setMenuPosition({
+      top: topPos,
+      right: rightOffset,
+      openUpward,
+    })
+  }, [])
+
+  // Position menu and handle click outside, scroll/resize, and Escape key
   useEffect(() => {
-    if (!isMenuOpen) return
+    if (!isMenuOpen) return undefined
+
+    updateMenuPosition()
 
     const handleClickOutside = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
+      const clickedButton = buttonRef.current && buttonRef.current.contains(e.target)
+      const clickedDropdown = dropdownRef.current && dropdownRef.current.contains(e.target)
+      if (!clickedButton && !clickedDropdown) {
         setIsMenuOpen(false)
       }
     }
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
+        e.preventDefault()
         setIsMenuOpen(false)
+        buttonRef.current?.focus()
+        return
       }
+
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const items = dropdownRef.current?.querySelectorAll('button[role="menuitem"]:not(:disabled)')
+        if (!items || items.length === 0) return
+        e.preventDefault()
+        const activeIndex = Array.from(items).indexOf(document.activeElement)
+        const nextIndex =
+          e.key === 'ArrowDown'
+            ? (activeIndex + 1) % items.length
+            : (activeIndex - 1 + items.length) % items.length
+        items[nextIndex]?.focus()
+      }
+    }
+
+    const handleViewportChange = () => {
+      setIsMenuOpen(false)
     }
 
     document.addEventListener('mousedown', handleClickOutside)
     document.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('scroll', handleViewportChange, true)
+    window.addEventListener('resize', handleViewportChange)
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
       document.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('scroll', handleViewportChange, true)
+      window.removeEventListener('resize', handleViewportChange)
     }
-  }, [isMenuOpen])
+  }, [isMenuOpen, updateMenuPosition])
 
   // Card interaction handler
   const handleCardClick = () => {
@@ -131,24 +182,41 @@ export default function ProjectCard({
     showToast('Project updated successfully!')
   }
 
-  // Copy deployment action
-  const handleCopyDeployment = (e) => {
+  // Copy deployment action (verified deployment URL only, never GitHub URL)
+  const handleCopyDeployment = async (e) => {
     e.stopPropagation()
     e.preventDefault()
     setIsMenuOpen(false)
 
     if (!hasLiveDeployment) return
 
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(p.deploymentUrl)
-        .then(() => {
-          showToast('Deployment link copied!')
-        })
-        .catch(() => {
-          showToast('Deployment link copied!')
-        })
-    } else {
-      showToast('Deployment link copied!')
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(p.deploymentUrl)
+        showToast('Deployment link copied!')
+        return
+      }
+    } catch {
+      // Fallback below
+    }
+
+    try {
+      const textarea = document.createElement('textarea')
+      textarea.value = p.deploymentUrl
+      textarea.setAttribute('readonly', '')
+      textarea.style.position = 'fixed'
+      textarea.style.opacity = '0'
+      document.body.appendChild(textarea)
+      textarea.select()
+      const copied = document.execCommand('copy')
+      document.body.removeChild(textarea)
+      if (copied) {
+        showToast('Deployment link copied!')
+      } else {
+        showToast('Unable to copy deployment link.')
+      }
+    } catch {
+      showToast('Unable to copy deployment link.')
     }
   }
 
@@ -161,6 +229,7 @@ export default function ProjectCard({
         tabIndex={0}
         role="button"
         onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault()
             handleCardClick()
@@ -169,13 +238,13 @@ export default function ProjectCard({
         aria-label={`${p.name}${hasLiveDeployment ? ' — Open live deployed application' : ' — View project on GitHub'}`}
         className={`group relative w-full overflow-hidden rounded-[26px] sm:rounded-[28px] p-5 sm:p-6 transition-all duration-300 shadow-card-soft cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-terracotta/40 select-none ${themeClasses.lightBg} ${themeClasses.darkBg} ${className}`}
       >
-        {/* Top-Right Three-Dot Menu */}
+        {/* Top-Right Three-Dot Menu Trigger */}
         <div
           className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-30"
-          ref={menuRef}
           onClick={(e) => e.stopPropagation()}
         >
           <button
+            ref={buttonRef}
             type="button"
             onClick={(e) => {
               e.stopPropagation()
@@ -184,58 +253,76 @@ export default function ProjectCard({
             }}
             aria-label={`Options for ${p.name}`}
             aria-expanded={isMenuOpen}
-            aria-haspopup="true"
+            aria-haspopup="menu"
             className="p-1.5 rounded-full bg-black/10 hover:bg-black/20 dark:bg-black/30 dark:hover:bg-black/50 text-current transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-terracotta backdrop-blur-sm shadow-sm"
           >
             <MoreVertical className="w-4 h-4 sm:w-4.5 sm:h-4.5" strokeWidth={2.2} />
           </button>
-
-          {/* Dropdown Menu */}
-          <AnimatePresence>
-            {isMenuOpen && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.92, y: -4 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.92, y: -4 }}
-                transition={{ duration: 0.15, ease: 'easeOut' }}
-                className="absolute right-0 top-full mt-1.5 w-52 sm:w-56 rounded-2xl bg-[#FAF5F0] dark:bg-[#1E1E24] text-[#171717] dark:text-[#F8F5F1] shadow-2xl border border-border-subtle p-1.5 z-40 divide-y divide-border-subtle/60"
-              >
-                <div className="py-0.5">
-                  <button
-                    type="button"
-                    onClick={handleOpenEdit}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-left"
-                  >
-                    <Pencil className="w-3.5 h-3.5 text-brand-terracotta flex-shrink-0" />
-                    <span>Edit Project</span>
-                  </button>
-                </div>
-
-                <div className="py-0.5">
-                  <button
-                    type="button"
-                    disabled={!hasLiveDeployment}
-                    onClick={handleCopyDeployment}
-                    title={hasLiveDeployment ? 'Copy verified deployment URL' : 'No verified deployment link'}
-                    className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-left transition-colors ${
-                      hasLiveDeployment
-                        ? 'hover:bg-black/5 dark:hover:bg-white/10 text-text-primary cursor-pointer'
-                        : 'opacity-40 cursor-not-allowed text-text-secondary'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Copy className="w-3.5 h-3.5 text-brand-terracotta flex-shrink-0" />
-                      <span>Copy Deployment</span>
-                    </span>
-                    {!hasLiveDeployment && (
-                      <span className="text-[9px] uppercase tracking-wider font-mono opacity-70">N/A</span>
-                    )}
-                  </button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
+
+        {/* Viewport-Safe Portal Dropdown Menu */}
+        {typeof document !== 'undefined' &&
+          createPortal(
+            <AnimatePresence>
+              {isMenuOpen && (
+                <motion.div
+                  ref={dropdownRef}
+                  role="menu"
+                  aria-label={`Actions for ${p.name}`}
+                  initial={{ opacity: 0, scale: 0.94, y: menuPosition.openUpward ? 4 : -4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: menuPosition.openUpward ? 4 : -4 }}
+                  transition={{ duration: 0.15, ease: 'easeOut' }}
+                  style={{
+                    position: 'fixed',
+                    top: `${menuPosition.top}px`,
+                    right: `${menuPosition.right}px`,
+                  }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-60 max-w-[calc(100vw-24px)] rounded-2xl bg-[#FAF5F0] dark:bg-[#1E1E24] text-[#171717] dark:text-[#F8F5F1] shadow-2xl border border-border-subtle p-1.5 z-50 divide-y divide-border-subtle/60"
+                >
+                  <div className="py-0.5">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleOpenEdit}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10 focus:bg-black/5 dark:focus:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-terracotta transition-colors text-left"
+                    >
+                      <Pencil className="w-3.5 h-3.5 text-brand-terracotta flex-shrink-0" />
+                      <span>Edit Project</span>
+                    </button>
+                  </div>
+
+                  <div className="py-0.5">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      disabled={!hasLiveDeployment}
+                      aria-disabled={!hasLiveDeployment}
+                      onClick={handleCopyDeployment}
+                      title={hasLiveDeployment ? 'Copy verified deployment URL' : 'No verified deployment link'}
+                      className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-terracotta transition-colors ${
+                        hasLiveDeployment
+                          ? 'hover:bg-black/5 dark:hover:bg-white/10 focus:bg-black/5 dark:focus:bg-white/10 text-text-primary cursor-pointer'
+                          : 'opacity-45 cursor-not-allowed text-text-secondary'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 min-w-0">
+                        <Copy className="w-3.5 h-3.5 text-brand-terracotta flex-shrink-0" />
+                        <span className="truncate">Copy Deployment Link</span>
+                      </span>
+                      {!hasLiveDeployment && (
+                        <span className="text-[9px] uppercase tracking-wider font-mono opacity-75 flex-shrink-0">
+                          Unavailable
+                        </span>
+                      )}
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>,
+            document.body
+          )}
 
         <div className="flex items-center justify-between gap-3 min-h-[96px] sm:min-h-[110px]">
         {/* Left Column: Title, metadata, and status badges */}

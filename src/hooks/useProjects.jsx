@@ -12,15 +12,22 @@ const ProjectsContext = createContext({
 
 const STORAGE_KEY = 'made_project_overrides'
 
-export function ProjectsProvider({ children }) {
-  const [overrides, setOverrides] = useState(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      return stored ? JSON.parse(stored) : {}
-    } catch {
+function readSafeOverrides() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (!stored) return {}
+    const parsed = JSON.parse(stored)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return {}
     }
-  })
+    return parsed
+  } catch {
+    return {}
+  }
+}
+
+export function ProjectsProvider({ children }) {
+  const [overrides, setOverrides] = useState(readSafeOverrides)
 
   const [toastMessage, setToastMessage] = useState(null)
 
@@ -38,12 +45,18 @@ export function ProjectsProvider({ children }) {
 
   // Merge base projects with persistent localStorage overrides
   const projects = initialProjects.map((project) => {
-    const override = overrides[project.id]
-    if (override) {
+    const override = overrides && typeof overrides === 'object' ? overrides[project.id] : null
+    if (override && typeof override === 'object' && !Array.isArray(override)) {
       return {
         ...project,
-        name: typeof override.name === 'string' && override.name.trim().length > 0 ? override.name : project.name,
-        shortDescription: typeof override.shortDescription === 'string' ? override.shortDescription : project.shortDescription,
+        name:
+          typeof override.name === 'string' && override.name.trim().length > 0
+            ? override.name
+            : project.name,
+        shortDescription:
+          typeof override.shortDescription === 'string'
+            ? override.shortDescription
+            : project.shortDescription,
       }
     }
     return project

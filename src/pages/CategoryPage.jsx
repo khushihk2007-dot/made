@@ -28,6 +28,7 @@ const CATEGORY_ICONS = {
 
 export default function CategoryPage() {
   const { categoryId } = useParams()
+  const { projects } = useProjects()
 
   // Find category data
   const category = categories.find((cat) => cat.id === categoryId)
