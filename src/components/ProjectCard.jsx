@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, Github, MoreVertical, Pencil, Copy } from 'lucide-react'
+import { ArrowUpRight, Github, MoreVertical, Pencil, Copy, Trash2 } from 'lucide-react'
 import { useProjects } from '../hooks/useProjects'
 import EditProjectModal from './EditProjectModal'
+import DeleteProjectModal from './DeleteProjectModal'
 
 /**
  * Pre-defined theme pairs matching the design specification:
@@ -79,9 +80,10 @@ export default function ProjectCard({
   const themeClasses = CARD_THEMES[colorScheme] || CARD_THEMES.yellow
   const hasLiveDeployment = Boolean(p.deploymentUrl && p.deploymentUrl.trim().length > 0)
 
-  const { updateProject, showToast } = useProjects()
+  const { updateProject, deleteProject, showToast } = useProjects()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
   const [menuPosition, setMenuPosition] = useState({ top: 0, right: 16, openUpward: false })
   const buttonRef = useRef(null)
   const dropdownRef = useRef(null)
@@ -90,7 +92,7 @@ export default function ProjectCard({
     if (!buttonRef.current) return
     const rect = buttonRef.current.getBoundingClientRect()
     const menuWidth = 240 // w-60
-    const estimatedHeight = 104
+    const estimatedHeight = 148
     const spaceBelow = window.innerHeight - rect.bottom
     const openUpward = spaceBelow < estimatedHeight + 16 && rect.top > estimatedHeight + 16
 
@@ -180,6 +182,20 @@ export default function ProjectCard({
     const projectId = p.id || p.name
     updateProject(projectId, { name, shortDescription })
     showToast('Project updated successfully!')
+  }
+
+  // Delete action
+  const handleOpenDelete = (e) => {
+    e.stopPropagation()
+    e.preventDefault()
+    setIsMenuOpen(false)
+    setIsDeleteModalOpen(true)
+  }
+
+  const handleConfirmDelete = () => {
+    const projectId = p.id || p.name
+    deleteProject(projectId)
+    showToast('Project deleted!')
   }
 
   // Copy deployment action (verified deployment URL only, never GitHub URL)
@@ -318,6 +334,18 @@ export default function ProjectCard({
                       )}
                     </button>
                   </div>
+
+                  <div className="py-0.5">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleOpenDelete}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10 focus:bg-red-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors text-left"
+                    >
+                      <Trash2 className="w-3.5 h-3.5 flex-shrink-0" />
+                      <span>Delete Project</span>
+                    </button>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>,
@@ -440,6 +468,14 @@ export default function ProjectCard({
       project={p}
       onClose={() => setIsEditModalOpen(false)}
       onSave={handleSaveProject}
+    />
+
+    {/* Project Delete Confirmation Modal */}
+    <DeleteProjectModal
+      isOpen={isDeleteModalOpen}
+      project={p}
+      onClose={() => setIsDeleteModalOpen(false)}
+      onConfirm={handleConfirmDelete}
     />
   </>
 )

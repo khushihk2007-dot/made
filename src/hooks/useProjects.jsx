@@ -6,11 +6,13 @@ import { projects as initialProjects } from '../data/projects'
 const ProjectsContext = createContext({
   projects: initialProjects,
   updateProject: () => {},
+  deleteProject: () => {},
   resetOverrides: () => {},
   showToast: () => {},
 })
 
 const STORAGE_KEY = 'made_project_overrides'
+const DELETED_STORAGE_KEY = 'made_deleted_projects'
 
 function readSafeOverrides() {
   try {
@@ -26,8 +28,21 @@ function readSafeOverrides() {
   }
 }
 
+function readSafeDeletedIds() {
+  try {
+    const stored = localStorage.getItem(DELETED_STORAGE_KEY)
+    if (!stored) return []
+    const parsed = JSON.parse(stored)
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter((item) => typeof item === 'string' && item.trim().length > 0)
+  } catch {
+    return []
+  }
+}
+
 export function ProjectsProvider({ children }) {
   const [overrides, setOverrides] = useState(readSafeOverrides)
+  const [deletedIds, setDeletedIds] = useState(readSafeDeletedIds)
 
   const [toastMessage, setToastMessage] = useState(null)
 
@@ -43,24 +58,26 @@ export function ProjectsProvider({ children }) {
     return () => clearTimeout(timer)
   }, [toastMessage])
 
-  // Merge base projects with persistent localStorage overrides
-  const projects = initialProjects.map((project) => {
-    const override = overrides && typeof overrides === 'object' ? overrides[project.id] : null
-    if (override && typeof override === 'object' && !Array.isArray(override)) {
-      return {
-        ...project,
-        name:
-          typeof override.name === 'string' && override.name.trim().length > 0
-            ? override.name
-            : project.name,
-        shortDescription:
-          typeof override.shortDescription === 'string'
-            ? override.shortDescription
-            : project.shortDescription,
+  // Merge base projects with persistent localStorage overrides and exclude deleted projects
+  const projects = initialProjects
+    .filter((project) => !deletedIds.includes(project.id))
+    .map((project) => {
+      const override = overrides && typeof overrides === 'object' ? overrides[project.id] : null
+      if (override && typeof override === 'object' && !Array.isArray(override)) {
+        return {
+          ...project,
+          name:
+            typeof override.name === 'string' && override.name.trim().length > 0
+              ? override.name
+              : project.name,
+          shortDescription:
+            typeof override.shortDescription === 'string'
+              ? override.shortDescription
+              : project.shortDescription,
+        }
       }
-    }
-    return project
-  })
+      return project
+    })
 
   const updateProject = (projectId, { name, shortDescription }) => {
     setOverrides((prev) => {
@@ -81,15 +98,31 @@ export function ProjectsProvider({ children }) {
     })
   }
 
+  const deleteProject = (projectId) => {
+    if (!projectId) return
+    setDeletedIds((prev) => {
+      if (prev.includes(projectId)) return prev
+      const next = [...prev, projectId]
+      try {
+        localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(next))
+      } catch (err) {
+        console.error('Failed to save deleted project IDs to localStorage:', err)
+      }
+      return next
+    })
+  }
+
   const resetOverrides = () => {
     try {
       localStorage.removeItem(STORAGE_KEY)
+      localStorage.removeItem(DELETED_STORAGE_KEY)
     } catch {}
     setOverrides({})
+    setDeletedIds([])
   }
 
   return (
-    <ProjectsContext.Provider value={{ projects, updateProject, resetOverrides, showToast }}>
+    <ProjectsContext.Provider value={{ projects, updateProject, deleteProject, resetOverrides, showToast }}>
       {children}
 
       {/* Persistent floating toast notification */}
