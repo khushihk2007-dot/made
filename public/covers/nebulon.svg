@@ -1,0 +1,24 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="nebulaCore" cx="110" cy="65" r="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9F7AEA" stop-opacity="0.8"/>
+      <stop offset="0.6" stop-color="#4C51BF" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#1A202C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Nebula Glow -->
+  <circle cx="110" cy="65" r="50" fill="url(#nebulaCore)"/>
+
+  <!-- Planet with Rings -->
+  <circle cx="110" cy="65" r="20" fill="#6B46C1"/>
+  <ellipse cx="110" cy="65" rx="42" ry="10" stroke="#D6BCFA" stroke-width="2.5" transform="rotate(-18 110 65)"/>
+
+  <!-- Distant Stars and Constellations -->
+  <circle cx="65" cy="40" r="1.8" fill="#FFF"/>
+  <circle cx="85" cy="30" r="2.2" fill="#FAF5FF"/>
+  <circle cx="155" cy="35" r="1.8" fill="#FFF"/>
+  <circle cx="165" cy="85" r="2.2" fill="#FAF5FF"/>
+  <circle cx="55" cy="85" r="1.5" fill="#FFF"/>
+  <!-- Galaxy stardust trail -->
+  <path d="M60 90C80 82 140 100 160 50" stroke="#B794F4" stroke-width="1.5" stroke-dasharray="2 4"/>
+</svg>

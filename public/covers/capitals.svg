@@ -1,0 +1,17 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Globe sphere -->
+  <circle cx="110" cy="68" r="40" fill="#3182CE"/>
+  <!-- Continents / landmasses -->
+  <path d="M90 55C92 48 100 45 106 48C108 55 102 65 96 68C88 65 86 58 90 55Z" fill="#48BB78"/>
+  <path d="M112 58C116 52 128 50 134 56C138 65 130 76 122 78C116 75 110 66 112 58Z" fill="#48BB78"/>
+  <path d="M96 82C102 78 114 80 118 86C116 94 106 98 100 96C94 92 92 86 96 82Z" fill="#48BB78"/>
+  <!-- Globe meridian grid -->
+  <ellipse cx="110" cy="68" rx="40" ry="16" stroke="#63B3ED" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <ellipse cx="110" cy="68" rx="16" ry="40" stroke="#63B3ED" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <!-- Prominent Map Location Pin -->
+  <g transform="translate(118, 25)">
+    <path d="M12 0C5.373 0 0 5.373 0 12C0 21 12 32 12 32C12 32 24 21 24 12C24 5.373 18.627 0 12 0Z" fill="#E53E3E"/>
+    <circle cx="12" cy="11" r="5" fill="#FFFFFF"/>
+  </g>
+</svg>

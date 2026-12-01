@@ -1,0 +1,18 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Leather Wallet Body -->
+  <rect x="75" y="48" width="80" height="56" rx="10" fill="#319795"/>
+  <path d="M75 58C85 58 145 58 155 58C155 58 155 78 155 86C145 86 85 86 75 86" stroke="#234E52" stroke-width="2" fill="#285E61"/>
+  <!-- Wallet Clasp -->
+  <rect x="135" y="65" width="22" height="15" rx="5" fill="#D69E2E"/>
+  <circle cx="142" cy="72" r="3" fill="#FFF9F2"/>
+
+  <!-- Gold Coins Stacking Out -->
+  <ellipse cx="98" cy="42" rx="10" ry="5" fill="#ECC94B"/>
+  <ellipse cx="98" cy="38" rx="10" ry="5" fill="#F6E05E"/>
+  <ellipse cx="118" cy="45" rx="11" ry="5.5" fill="#ECC94B"/>
+  <ellipse cx="118" cy="40" rx="11" ry="5.5" fill="#F6E05E"/>
+
+  <!-- Sparkles -->
+  <path d="M68 38L70 42L74 43L70 45L68 49L66 45L62 43L66 42L68 38Z" fill="#ECC94B"/>
+  <path d="M165 48L167 52L171 53L167 55L165 59L163 55L159 53L163 52L165 48Z" fill="#ECC94B"/>
+</svg>

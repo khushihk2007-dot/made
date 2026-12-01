@@ -1,0 +1,22 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ascendSun" x1="110" y1="20" x2="110" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6AD55"/>
+      <stop offset="1" stop-color="#DD6B20"/>
+    </linearGradient>
+  </defs>
+  <!-- Radiant Horizon Sun -->
+  <circle cx="110" cy="52" r="24" fill="url(#ascendSun)"/>
+  <!-- Sun Rays -->
+  <line x1="110" y1="20" x2="110" y2="12" stroke="#F6AD55" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="82" y1="36" x2="74" y2="30" stroke="#F6AD55" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="138" y1="36" x2="146" y2="30" stroke="#F6AD55" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Layered Mountain Summits -->
+  <path d="M40 120L95 62L145 120H40Z" fill="#4A5568" opacity="0.6"/>
+  <path d="M90 120L135 48L185 120H90Z" fill="#2D3748"/>
+  <!-- Snowcaps / light peak -->
+  <path d="M135 48L124 66L135 62L146 66L135 48Z" fill="#EDF2F7"/>
+  <!-- Ascending stairs/path -->
+  <path d="M105 120L112 110L118 110L124 100L130 100L135 88" stroke="#FBD38D" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

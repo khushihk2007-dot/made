@@ -1,0 +1,15 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Minimalist Clothes Rack Frame -->
+  <line x1="65" y1="36" x2="155" y2="36" stroke="#718096" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="72" y1="36" x2="58" y2="120" stroke="#4A5568" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="148" y1="36" x2="162" y2="120" stroke="#4A5568" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Hanger 1 & Shirt (Cream) -->
+  <path d="M85 38C87 44 92 46 95 48L80 56H110L95 48" stroke="#D69E2E" stroke-width="2" fill="none"/>
+  <path d="M80 56L84 100H106L110 56H80Z" fill="#ED8936" rx="2"/>
+
+  <!-- Hanger 2 & Jacket (Plum/Navy) -->
+  <path d="M115 38C117 44 122 46 125 48L110 56H140L125 48" stroke="#D69E2E" stroke-width="2" fill="none"/>
+  <path d="M108 56L112 106H138L142 56H108Z" fill="#4E3E4C" rx="2"/>
+  <line x1="125" y1="56" x2="125" y2="106" stroke="#FAF5F0" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Retro Chat Bubble -->
+  <path d="M60 40H145C155 40 163 48 163 58V82C163 92 155 100 145 100H100L80 114V100H60C50 100 42 92 42 82V58C42 48 50 40 60 40Z" fill="#ED64A6"/>
+  <!-- Inside playful smiley / bestie face -->
+  <circle cx="85" cy="68" r="4.5" fill="#FFF5F7"/>
+  <circle cx="120" cy="68" r="4.5" fill="#FFF5F7"/>
+  <path d="M92 78C96 84 109 84 113 78" stroke="#FFF5F7" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Sparkles around bubble -->
+  <path d="M168 35L171 42L178 45L171 48L168 55L165 48L158 45L165 42L168 35Z" fill="#F6E05E"/>
+  <path d="M48 30L50 35L55 37L50 39L48 44L46 39L41 37L46 35L48 30Z" fill="#F6E05E"/>
+  <path d="M172 90L174 94L178 95L174 97L172 101L170 97L166 95L170 94L172 90Z" fill="#FAF089"/>
+</svg>

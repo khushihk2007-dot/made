@@ -1,0 +1,8 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="95" cy="65" r="34" fill="#718096" opacity="0.35"/>
+  <circle cx="125" cy="65" r="28" fill="#A0AEC0" opacity="0.45"/>
+  <path d="M80 65H140" stroke="#CBD5E0" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <circle cx="95" cy="65" r="4" fill="#CBD5E0"/>
+  <circle cx="110" cy="65" r="4" fill="#CBD5E0"/>
+  <circle cx="125" cy="65" r="4" fill="#CBD5E0"/>
+</svg>

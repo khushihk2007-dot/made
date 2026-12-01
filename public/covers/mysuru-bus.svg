@@ -1,0 +1,23 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- City Arch Skyline silhouette -->
+  <path d="M40 95V80C40 70 50 64 60 64C70 64 80 70 80 80V95" stroke="#CBD5E0" stroke-width="2"/>
+  <path d="M140 95V80C140 70 150 64 160 64C170 64 180 70 180 80V95" stroke="#CBD5E0" stroke-width="2"/>
+  <line x1="20" y1="112" x2="200" y2="112" stroke="#A0AEC0" stroke-width="3"/>
+
+  <!-- Transit Bus Body -->
+  <rect x="70" y="56" width="90" height="46" rx="9" fill="#C53030"/>
+  <!-- Roof curve -->
+  <rect x="74" y="52" width="82" height="6" rx="3" fill="#9B2C2C"/>
+  <!-- Windows -->
+  <rect x="76" y="62" width="16" height="16" rx="3" fill="#EBF8FF"/>
+  <rect x="96" y="62" width="18" height="16" rx="3" fill="#EBF8FF"/>
+  <rect x="118" y="62" width="18" height="16" rx="3" fill="#EBF8FF"/>
+  <rect x="140" y="62" width="16" height="16" rx="3" fill="#EBF8FF"/>
+  <!-- Bus Headlight & indicator -->
+  <rect x="156" y="86" width="4" height="6" rx="1" fill="#ECC94B"/>
+  <!-- Bus Wheels -->
+  <circle cx="90" cy="104" r="9" fill="#1A202C"/>
+  <circle cx="90" cy="104" r="4" fill="#E2E8F0"/>
+  <circle cx="140" cy="104" r="9" fill="#1A202C"/>
+  <circle cx="140" cy="104" r="4" fill="#E2E8F0"/>
+</svg>

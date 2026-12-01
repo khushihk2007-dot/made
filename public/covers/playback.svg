@@ -1,0 +1,30 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="beamGrad" x1="120" y1="65" x2="200" y2="65" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAF089" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FAF089" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Light Beam from Projector -->
+  <polygon points="120,62 195,30 195,100 120,68" fill="url(#beamGrad)"/>
+
+  <!-- Film Reel Body -->
+  <circle cx="95" cy="65" r="32" fill="#4A5568" stroke="#2D3748" stroke-width="3"/>
+  <circle cx="95" cy="65" r="12" fill="#CBD5E0"/>
+  <circle cx="95" cy="65" r="4" fill="#1A202C"/>
+  <!-- Reel Spoke Holes -->
+  <circle cx="95" cy="45" r="6" fill="#1A202C"/>
+  <circle cx="112" cy="55" r="6" fill="#1A202C"/>
+  <circle cx="112" cy="75" r="6" fill="#1A202C"/>
+  <circle cx="95" cy="85" r="6" fill="#1A202C"/>
+  <circle cx="78" cy="75" r="6" fill="#1A202C"/>
+  <circle cx="78" cy="55" r="6" fill="#1A202C"/>
+
+  <!-- Cinema Ticket Stub in foreground -->
+  <g transform="rotate(-12 145 92)">
+    <rect x="125" y="80" width="36" height="22" rx="3" fill="#D69E2E" stroke="#744210" stroke-width="1.5"/>
+    <line x1="143" y1="80" x2="143" y2="102" stroke="#744210" stroke-width="1" stroke-dasharray="2 2"/>
+    <circle cx="125" cy="91" r="3" fill="#1A202C"/>
+    <circle cx="161" cy="91" r="3" fill="#1A202C"/>
+  </g>
+</svg>

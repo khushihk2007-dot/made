@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAF5F0" id="theme-meta" />
+    <meta name="description" content="Made. — Personal Project Library showcasing software projects." />
+    
+    <!-- Google Fonts: Nunito for rounded headings, Inter for clean body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    
+    <!-- Inline script to prevent theme flash on initial load -->
+    <script>
+      (function() {
+        try {
+          const stored = localStorage.getItem('made_theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = stored === 'dark' || (!stored && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            const meta = document.getElementById('theme-meta');
+            if (meta) meta.setAttribute('content', '#0D0D12');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Made. — Personal Project Library</title>
+  </head>
+  <body class="bg-surface-main text-text-primary font-sans antialiased selection:bg-brand-terracotta selection:text-white transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

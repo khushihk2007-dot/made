@@ -1,0 +1,38 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fieldGrad" x1="0" y1="80" x2="220" y2="130" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B5A3E"/>
+      <stop offset="1" stop-color="#243C27"/>
+    </linearGradient>
+  </defs>
+  <!-- Distant hill / landscape -->
+  <path d="M0 90C50 78 120 85 220 92V130H0V90Z" fill="#5E784D" opacity="0.5"/>
+  <path d="M0 98C60 92 130 96 220 102V130H0V98Z" fill="url(#fieldGrad)"/>
+  
+  <!-- Field Furrows -->
+  <path d="M10 130L80 102" stroke="#6F9357" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M50 130L110 103" stroke="#6F9357" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M90 130L140 104" stroke="#6F9357" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M140 130L175 105" stroke="#6F9357" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Farmhouse -->
+  <rect x="172" y="86" width="22" height="18" fill="#F4EDE4"/>
+  <path d="M170 86L183 74L196 86H170Z" fill="#A8442E"/>
+  <rect x="180" y="93" width="5" height="11" fill="#4B281B"/>
+
+  <!-- Agricultural Drone (Quad-copter) -->
+  <ellipse cx="105" cy="48" rx="14" ry="7" fill="#1C1E24"/>
+  <rect x="80" y="47" width="50" height="2" rx="1" fill="#3D414D"/>
+  <rect x="88" y="43" width="2" height="10" fill="#3D414D"/>
+  <rect x="120" y="43" width="2" height="10" fill="#3D414D"/>
+  <!-- Rotors -->
+  <ellipse cx="89" cy="42" rx="14" ry="1.5" fill="#CBD5E1"/>
+  <ellipse cx="121" cy="42" rx="14" ry="1.5" fill="#CBD5E1"/>
+  <!-- Landing legs / spray nozzle -->
+  <path d="M96 54L91 62M114 54L119 62" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="105" cy="54" r="2.5" fill="#58C472"/>
+  <!-- Spray mist droplets -->
+  <circle cx="102" cy="68" r="1.5" fill="#90CDF4" opacity="0.7"/>
+  <circle cx="108" cy="71" r="1.5" fill="#90CDF4" opacity="0.7"/>
+  <circle cx="105" cy="76" r="1.5" fill="#90CDF4" opacity="0.5"/>
+</svg>

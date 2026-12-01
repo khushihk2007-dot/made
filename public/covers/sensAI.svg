@@ -1,0 +1,29 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sensGrad" x1="60" y1="30" x2="160" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4FD1C5"/>
+      <stop offset="1" stop-color="#3182CE"/>
+    </linearGradient>
+  </defs>
+  <!-- Stylized Brain Contour -->
+  <path d="M110 32C95 32 80 44 80 62C80 72 85 80 92 86C92 98 100 102 110 102C120 102 128 98 128 86C135 80 140 72 140 62C140 44 125 32 110 32Z" stroke="url(#sensGrad)" stroke-width="3" fill="none"/>
+  <!-- Brain hemispheres divider -->
+  <path d="M110 34V100" stroke="url(#sensGrad)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Neural Nodes -->
+  <circle cx="95" cy="52" r="4.5" fill="#4FD1C5"/>
+  <circle cx="125" cy="52" r="4.5" fill="#4FD1C5"/>
+  <circle cx="90" cy="72" r="4.5" fill="#63B3ED"/>
+  <circle cx="130" cy="72" r="4.5" fill="#63B3ED"/>
+  <circle cx="110" cy="62" r="5" fill="#FAF089"/>
+
+  <!-- Connecting Synapse Lines -->
+  <line x1="95" y1="52" x2="110" y2="62" stroke="#81E6D9" stroke-width="1.8"/>
+  <line x1="125" y1="52" x2="110" y2="62" stroke="#81E6D9" stroke-width="1.8"/>
+  <line x1="90" y1="72" x2="110" y2="62" stroke="#81E6D9" stroke-width="1.8"/>
+  <line x1="130" y1="72" x2="110" y2="62" stroke="#81E6D9" stroke-width="1.8"/>
+
+  <!-- Developer code tag -->
+  <rect x="62" y="88" width="22" height="14" rx="3" fill="#2D3748"/>
+  <text x="73" y="99" fill="#4FD1C5" font-family="monospace" font-size="9" text-anchor="middle">{;}</text>
+</svg>

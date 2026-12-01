@@ -1,0 +1,41 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="templeGrad" x1="110" y1="20" x2="110" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5A967"/>
+      <stop offset="1" stop-color="#9E5D2A"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0" y1="0" x2="220" y2="130" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDF3E7" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#F1DAC1" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <!-- Background clouds/mist -->
+  <path d="M40 95C25 95 15 80 28 65C38 52 65 55 75 68C85 58 108 60 115 75C125 72 135 80 135 95H40Z" fill="url(#cloudGrad)"/>
+  <path d="M110 100C98 100 90 88 100 75C108 64 130 66 138 77C146 69 165 71 170 83C178 80 186 87 186 100H110Z" fill="url(#cloudGrad)"/>
+  
+  <!-- Base platform -->
+  <rect x="75" y="105" width="70" height="15" rx="3" fill="#884F22" />
+  <rect x="85" y="98" width="50" height="9" rx="2" fill="#A86532" />
+  
+  <!-- Temple Structure / Tiered Gopuram -->
+  <path d="M92 98L95 82H125L128 98H92Z" fill="url(#templeGrad)" />
+  <path d="M96 82L100 66H120L124 82H96Z" fill="url(#templeGrad)" />
+  <path d="M102 66L105 50H115L118 66H102Z" fill="url(#templeGrad)" />
+  <!-- Kalasa Spire -->
+  <path d="M108 50L110 38L112 50H108Z" fill="#FAD18F" />
+  <circle cx="110" cy="36" r="3" fill="#FAD18F" />
+  
+  <!-- Inner Shrine Idol / Silhouette -->
+  <path d="M106 98C106 91 108 85 110 85C112 85 114 91 114 98H106Z" fill="#5E3211"/>
+  <circle cx="110" cy="81" r="3.5" fill="#5E3211"/>
+
+  <!-- Scanning Brackets Overlay -->
+  <path d="M68 45H58V55" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M152 45H162V55" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M68 115H58V105" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M152 115H162V105" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <!-- Shrubbery -->
+  <circle cx="72" cy="112" r="10" fill="#2E4A34" opacity="0.8"/>
+  <circle cx="148" cy="112" r="10" fill="#2E4A34" opacity="0.8"/>
+</svg>

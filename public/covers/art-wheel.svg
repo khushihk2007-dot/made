@@ -1,0 +1,22 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Wooden Easel legs -->
+  <path d="M90 120L115 35L140 120" stroke="#8C532B" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="80" y1="88" x2="150" y2="88" stroke="#8C532B" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Canvas Painting (Rotated art frame) -->
+  <rect x="88" y="44" width="54" height="42" rx="3" fill="#FFF9F2" stroke="#4A2E18" stroke-width="3"/>
+  <rect x="93" y="49" width="44" height="32" rx="1" fill="#F6AD55"/>
+  <circle cx="106" cy="62" r="7" fill="#E53E3E" opacity="0.8"/>
+  <path d="M96 78L108 67L122 79L134 70" stroke="#319795" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Artist Palette with color dabs -->
+  <ellipse cx="145" cy="88" rx="22" ry="18" fill="#D69E2E"/>
+  <circle cx="152" cy="85" r="3.5" fill="#FFF9F2"/>
+  <circle cx="135" cy="82" r="2.5" fill="#E53E3E"/>
+  <circle cx="142" cy="76" r="2.5" fill="#3182CE"/>
+  <circle cx="155" cy="78" r="2.5" fill="#38A169"/>
+  <circle cx="138" cy="94" r="2.5" fill="#805AD5"/>
+  <!-- Paint brush -->
+  <line x1="130" y1="102" x2="162" y2="70" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M162 70L166 66" stroke="#E53E3E" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

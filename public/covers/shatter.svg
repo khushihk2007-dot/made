@@ -1,0 +1,25 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glassShard" x1="70" y1="20" x2="150" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E2E8F0" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#90CDF4" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <!-- Main Shattered Glass Shards -->
+  <polygon points="105,32 142,38 128,70 98,62" fill="url(#glassShard)" stroke="#FFFFFF" stroke-width="1.8"/>
+  <polygon points="98,62 128,70 120,105 78,92" fill="url(#glassShard)" stroke="#FFFFFF" stroke-width="1.8"/>
+  <polygon points="128,70 158,60 162,95 120,105" fill="url(#glassShard)" stroke="#FFFFFF" stroke-width="1.8"/>
+  <polygon points="72,45 105,32 98,62 65,72" fill="url(#glassShard)" stroke="#FFFFFF" stroke-width="1.8"/>
+
+  <!-- Impact Point with Radial Fracture lines -->
+  <circle cx="118" cy="68" r="3.5" fill="#FFFFFF"/>
+  <line x1="118" y1="68" x2="148" y2="42" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="118" y1="68" x2="152" y2="82" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="118" y1="68" x2="88" y2="86" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="118" y1="68" x2="82" y2="52" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Displaced glass fragments flying out -->
+  <polygon points="165,48 174,44 170,54" fill="#EDF2F7" opacity="0.9"/>
+  <polygon points="60,82 52,88 58,94" fill="#EDF2F7" opacity="0.9"/>
+  <polygon points="145,110 152,118 140,116" fill="#EDF2F7" opacity="0.9"/>
+</svg>

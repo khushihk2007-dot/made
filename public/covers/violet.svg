@@ -1,0 +1,18 @@
+<svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left Hand Silhouette -->
+  <path d="M50 115C50 95 62 82 72 75L82 62C84 60 88 62 87 65L78 80L88 68C90 66 93 68 92 71L82 86L94 76C96 74 99 76 98 79L84 96L78 115" stroke="#9F7AEA" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Right Hand Silhouette -->
+  <path d="M170 115C170 95 158 82 148 75L138 62C136 60 132 62 133 65L142 80L132 68C130 66 127 68 128 71L138 86L126 76C124 74 121 76 122 79L136 96L142 115" stroke="#9F7AEA" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Electric Arc between Fingertips -->
+  <path d="M87 65L96 58L104 68L114 55L124 67L133 65" stroke="#D6BCFA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 71L100 76L110 70L118 78L128 71" stroke="#E9D8FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Energy Glow Core & Sparks -->
+  <circle cx="110" cy="65" r="9" fill="#805AD5" opacity="0.6"/>
+  <circle cx="110" cy="65" r="4" fill="#FFFFFF"/>
+  <circle cx="98" cy="52" r="1.5" fill="#D6BCFA"/>
+  <circle cx="122" cy="52" r="1.5" fill="#D6BCFA"/>
+  <circle cx="106" cy="80" r="1.5" fill="#D6BCFA"/>
+</svg>
